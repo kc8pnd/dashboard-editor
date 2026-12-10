@@ -1,0 +1,25 @@
+# =============================================================================
+# EXAMPLE CONFIG — Copy this to config.yaml and fill in your site values.
+# config.yaml is gitignored; this file is safe to commit to GitHub.
+# =============================================================================
+
+# --- PI Connection ---
+pi:
+  base_url: "https://your-pi-server/piwebapi"
+  server: "YOUR_PI_SERVER"
+
+# --- Server ---
+server:
+  port: 5005
+  web_threads: 8
+
+# --- Editor Settings ---
+editor:
+  allow_remote_access: false   # set true if running on a server, not local workstation
+  max_dashboard_widgets: 50
+
+# --- Defaults for new dashboards ---
+defaults:
+  refresh_sec: 30
+  local_tz: "America/Goose_Bay"
+  day_start_hour: 20

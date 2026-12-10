@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ dashboard.title }} - Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #1a1d23; color: #e0e0e0; }
+.header { background: #22252b; padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
+.header h1 { font-size: 18px; }
+.header .meta { color: #888; font-size: 12px; }
+#grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; padding: 12px; }
+.widget { background: #2a2d33; border-radius: 8px; padding: 12px; overflow: hidden; }
+.widget h3 { font-size: 13px; color: #aaa; margin-bottom: 6px; }
+.value-display { font-size: 36px; font-weight: 300; text-align: center; padding: 10px; }
+.value-unit { font-size: 16px; color: #888; }
+.run-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-weight: 600; }
+.run-badge.running { background: #1b5e20; color: #81c784; }
+.run-badge.stopped { background: #5c1010; color: #e57373; }
+.gauge-svg text { fill: #e0e0e0; }
+.error-msg { color: #e57373; font-size: 12px; }
+.empty { text-align: center; padding: 40px; color: #666; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>{{ dashboard.title }}</h1>
+  <span class="meta">refresh {{ dashboard.refresh_sec }}s</span>
+  <a href="/editor" style="color:#888;font-size:12px">← Editor</a>
+</div>
+<div id="grid" style="grid-template-columns: repeat(12, 1fr)">
+{% for w in dashboard.widgets %}
+  {% set r = w.pos.row %}
+  {% set c = w.pos.col %}
+  {% set ww = w.pos.w %}
+  {% set h = w.pos.h %}
+  <div class="widget" style="grid-row: span {{ h }}; grid-column: span {{ w }}"
+       data-widget-id="{{ w.id }}" data-widget-type="{{ w.type }}"
+       data-tag="{{ w.config.tag }}" data-display="{{ w.config.display }}">
+    <h3>{{ w.title }}</h3>
+    <div class="widget-body">
+      {% if w.type == 'value' %}
+        <div class="value-display"><span class="val">--</span> <span class="value-unit">{{ w.config.units or '' }}</span></div>
+      {% elif w.type == 'run-status' %}
+        <div class="run-badge stopped">⏹ Waiting for data...</div>
+      {% elif w.type == 'chart' %}
+        <canvas class="chart-canvas" width="400" height="200"></canvas>
+      {% elif w.type == 'gauge' %}
+        <svg class="gauge-svg" width="180" height="120" viewBox="0 0 180 120"></svg>
+      {% elif w.type == 'table' %}
+        <table style="width:100%;font-size:12px;border-collapse:collapse">
+          <thead><tr><th>Time</th><th>Value</th></tr></thead>
+          <tbody class="table-body"><tr><td colspan="2">Waiting...</td></tr></tbody>
+        </table>
+      {% endif %}
+    </div>
+  </div>
+{% else %}
+  <div class="empty">No widgets in this dashboard.</div>
+{% endfor %}
+</div>
+<script>
+const DASHBOARD_ID = {{ dashboard.id | tojson | safe }};
+const REFRESH_SEC = {{ dashboard.refresh_sec | default(30) }};
+window.dashboardData = {};
+{% if pi_config.base_url %}
+fetch('/display/' + DASHBOARD_ID + '/data')
+  .then(r => r.json()).then(data => { window.dashboardData = data; renderWidgets(data); });
+setInterval(() => {
+  fetch('/display/' + DASHBOARD_ID + '/data')
+    .then(r => r.json()).then(data => { window.dashboardData = data; renderWidgets(data); });
+}, REFRESH_SEC * 1000);
+{% endif %}
+function renderWidgets(data) {
+  document.querySelectorAll('.widget').forEach(el => {
+    const tag = el.dataset.tag, type = el.dataset.widgetType;
+    const val = data[tag] || {};
+    if (type === 'value') {
+      const span = el.querySelector('.val');
+      if (span) span.textContent = val.number != null ? val.number.toLocaleString() : '--';
+    } else if (type === 'run-status') {
+      const badge = el.querySelector('.run-badge');
+      if (badge) {
+        const running = val.text && ['running','on','1','true','started'].includes(val.text.toLowerCase());
+        badge.textContent = running ? '▶ Running' : '⏹ Stopped';
+        badge.className = 'run-badge ' + (running ? 'running' : 'stopped');
+      }
+    } else if (type === 'chart') {
+      // Chart.js would go here with history data
+    }
+  });
+}
+</script>
+</body>
+</html>

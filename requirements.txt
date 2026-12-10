@@ -1,0 +1,5 @@
+flask>=3.0
+pyyaml>=6.0
+requests>=2.31
+requests-negotiate-sspi>=1.0
+waitress>=2.1

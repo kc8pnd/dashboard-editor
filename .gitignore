@@ -1,0 +1,30 @@
+# Site-specific config — PI endpoints, server names, company IP
+config.yaml
+
+# Dashboard definitions — contain PI tag names and company labels
+dashboards/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyc.swp
+*.pyo.swp
+
+# Environment
+.env
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Chart.js offline copy (optional)
+chart.umd.min.js

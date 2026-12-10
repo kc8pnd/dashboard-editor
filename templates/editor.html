@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Editor</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gridstack/dist/gridstack.min.css">
+<link rel="stylesheet" href="/static/editor.css">
+<script src="https://cdn.jsdelivr.net/npm/gridstack/dist/gridstack-h5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/editor.js"></script>
+</head>
+<body>
+<div id="app">
+  <!-- Toolbar -->
+  <div id="toolbar">
+    <div class="tb-left">
+      <span class="brand">Dashboard Editor</span>
+    </div>
+    <div class="tb-center">
+      <input id="dash-title" type="text" placeholder="Dashboard title..." size="40">
+      <span id="dash-id-display" class="dash-id"></span>
+    </div>
+    <div class="tb-right">
+      <button onclick="newDashboard()">+ New</button>
+      <button onclick="saveDashboard()">💾 Save</button>
+      <button onclick="previewDashboard()" id="preview-btn">👁 Preview</button>
+      <button onclick="deleteDashboard()" id="delete-btn" class="danger">🗑 Delete</button>
+    </div>
+  </div>
+
+  <div id="main">
+    <!-- Left sidebar: dashboard list -->
+    <div id="sidebar">
+      <h3>Dashboards</h3>
+      <div id="dash-list"></div>
+    </div>
+
+    <!-- Center: grid canvas -->
+    <div id="canvas">
+      <div id="editor-canvas" class="grid-stack"></div>
+      <div id="empty-msg" class="empty-state">No widgets yet. Add one from the palette.</div>
+    </div>
+
+    <!-- Right sidebar: widget config -->
+    <div id="config-panel">
+      <h3>Widget Config</h3>
+      <div id="config-content">
+        <p class="muted">Select a widget to configure</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Widget palette (floating) -->
+  <div id="palette">
+    <span class="palette-label">Add widget:</span>
+    <button onclick="addWidget('chart')">📊 Chart</button>
+    <button onclick="addWidget('value')">🔢 Value</button>
+    <button onclick="addWidget('gauge')">⏲ Gauge</button>
+    <button onclick="addWidget('run-status')">🟢 Run</button>
+    <button onclick="addWidget('table')">⊞ Table</button>
+  </div>
+
+  <!-- Tag browser modal -->
+  <div id="tag-modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <h3>Select PI Tag</h3>
+      <input id="tag-search" type="text" placeholder="Search tags..." onkeyup="searchTags(event)">
+      <div id="tag-results"></div>
+      <div class="modal-actions">
+        <button onclick="closeTagModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

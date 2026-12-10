@@ -1,0 +1,77 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+       background: #1a1d23; color: #e0e0e0; height: 100vh; overflow: hidden; }
+
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+/* Toolbar */
+#toolbar { background: #22252b; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+.tb-left, .tb-center, .tb-right { display: flex; align-items: center; gap: 8px; }
+.tb-center { flex: 1; }
+.brand { font-weight: 600; color: #4CAF50; font-size: 14px; margin-right: 12px; }
+#dash-title { background: #2a2d33; border: 1px solid #444; border-radius: 4px; color: #e0e0e0;
+              padding: 6px 10px; font-size: 14px; flex: 1; }
+.dash-id { color: #888; font-size: 11px; }
+#toolbar button { background: #333; color: #e0e0e0; border: none; padding: 6px 14px; border-radius: 4px;
+                 cursor: pointer; font-size: 12px; }
+#toolbar button:hover { background: #444; }
+#toolbar button.danger { background: #5c1010; color: #e57373; }
+#toolbar button.danger:hover { background: #7a1515; }
+
+/* Main area */
+#main { display: flex; flex: 1; overflow: hidden; }
+
+/* Sidebar */
+#sidebar { width: 220px; background: #22252b; overflow-y: auto; padding: 10px; }
+#sidebar h3 { font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 6px; }
+.dash-item { padding: 8px 10px; border-radius: 4px; cursor: pointer; margin-bottom: 2px; }
+.dash-item:hover { background: #2a2d33; }
+.dash-title { font-size: 13px; }
+.dash-meta { font-size: 11px; color: #666; }
+
+/* Canvas */
+#canvas { flex: 1; background: #1a1d23; padding: 10px; overflow: auto; }
+.grid-stack { background: #1a1d23; }
+.grid-stack-item { background: #2a2d33; border-radius: 6px; overflow: hidden; }
+.widget-card { padding: 20px; text-align: center; cursor: pointer; height: 100%; }
+.widget-card:hover { outline: 2px solid #4CAF50; }
+.widget-type-badge { display: inline-block; background: #333; color: #888; padding: 2px 8px;
+                     border-radius: 8px; font-size: 10px; text-transform: uppercase; }
+.widget-card-title { font-size: 14px; margin-top: 8px; font-weight: 500; }
+.widget-card-tag { font-size: 11px; color: #888; margin-top: 4px; }
+.empty-state { text-align: center; padding: 40px; color: #666; font-style: italic; }
+
+/* Config panel */
+#config-panel { width: 260px; background: #22252b; padding: 10px; overflow-y: auto; }
+#config-panel h3 { font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 6px; }
+#config-content { display: flex; flex-direction: column; gap: 6px; }
+#config-content label { font-size: 11px; color: #aaa; }
+#config-content input, #config-content select {
+  background: #2a2d33; border: 1px solid #444; border-radius: 3px; color: #e0e0e0;
+  padding: 5px 8px; font-size: 12px; width: 100%; margin-top: 2px; }
+.tag-row { display: flex; gap: 4px; }
+.tag-row button { background: #333; color: #e0e0e0; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+.apply-btn { background: #4CAF50; color: #fff; border: none; padding: 6px 12px; border-radius: 3px; cursor: pointer; margin-top: 8px; }
+#config-content .danger { background: #5c1010; color: #e57373; border: none; padding: 6px 12px; border-radius: 3px; cursor: pointer; margin-top: 4px; }
+.muted { color: #666; font-size: 12px; font-style: italic; }
+
+/* Widget palette */
+#palette { background: #22252b; padding: 6px 16px; display: flex; align-items: center; gap: 4px; }
+.palette-label { font-size: 11px; color: #888; }
+#palette button { background: #333; color: #e0e0e0; border: none; padding: 4px 10px; border-radius: 3px;
+                  cursor: pointer; font-size: 11px; }
+#palette button:hover { background: #444; }
+
+/* Tag browser modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex;
+                 align-items: center; justify-content: center; z-index: 1000; }
+.modal-box { background: #22252b; border-radius: 8px; padding: 20px; width: 600px; max-height: 70vh;
+             overflow-y: auto; }
+.modal-box h3 { margin-bottom: 10px; }
+#tag-search { width: 100%; padding: 8px; margin-bottom: 10px; }
+#tag-results { max-height: 400px; overflow-y: auto; }
+.tag-result { padding: 8px 10px; cursor: pointer; border-bottom: 1px solid #333; }
+.tag-result:hover { background: #2a2d33; }
+.tag-name { font-weight: 500; }
+.tag-meta { display: block; font-size: 11px; color: #666; }
+.modal-actions { margin-top: 10px; text-align: right; }
